@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Acceso Inteligente - Comfama</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .comfama-pink {
+            color: #E3007E;
+        }
+        .bg-comfama-pink {
+            background-color: #E3007E;
+        }
+        .bg-comfama-dark {
+            background-color: #2D0F35;
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #2D0F35 0%, #781E67 50%, #E3007E 100%);
+        }
+        .tech-grid {
+            background-image: radial-gradient(#E3007E 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scanner-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            animation: scan 2s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Simple components for Icons
+        const Icon = ({ name, size = 24, color = "currentColor", className = "" }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} width={size} height={size} style={{ color }} className={`inline-block ${className}`}></i>;
+        };
+
+        const App = () => {
+            const [demoStep, setDemoStep] = useState(0);
+            const [scanResult, setScanResult] = useState(null);
+
+            const runDemo = () => {
+                setDemoStep(1); // Scanning
+                setTimeout(() => {
+                    setDemoStep(2); // Analysis
+                }, 2000);
+                setTimeout(() => {
+                    setDemoStep(3); // Success
+                    setScanResult({
+                        family: "Familia Restrepo",
+                        members: "2 Adultos, 1 Niño (5 años)",
+                        aiRecommendation: "🎢 Sugerencia IA: Zona Infantil tiene poca fila ahora."
+                    });
+                }, 3500);
+            };
+
+            const resetDemo = () => {
+                setDemoStep(0);
+                setScanResult(null);
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* Navbar */}
+                    <nav className="bg-white shadow-sm sticky top-0 z-50">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex-shrink-0 flex items-center">
+                                    <img 
+                                        className="h-12 w-auto" 
+                                        src="https://images.ctfassets.net/203frbsx1z3n/2QY4vQqWGmpccWpnlVDJs2/dbe3b38c77e260e67577ea644ef19086/logo_comfama.png" 
+                                        alt="Comfama Logo" 
+                                        onError={(e) => {e.target.onerror = null; e.target.src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Logo_Comfama.svg/2560px-Logo_Comfama.svg.png"}}
+                                    />
+                                </div>
+                                <div className="hidden md:flex space-x-8">
+                                    <a href="#reto" className="text-gray-600 hover:text-[#E3007E] px-3 py-2 font-medium">El Reto</a>
+                                    <a href="#ai-engine" className="text-gray-600 hover:text-[#E3007E] px-3 py-2 font-medium">Motor IA</a>
+                                    <a href="#demo" className="text-gray-600 hover:text-[#E3007E] px-3 py-2 font-medium">Demo</a>
+                                </div>
+                                <div>
+                                    <button className="bg-comfama-pink text-white px-5 py-2 rounded-full font-bold shadow-lg hover:opacity-90 transition transform hover:scale-105">
+                                        Propuesta Piloto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <div className="gradient-hero text-white overflow-hidden relative">
+                         {/* Abstract shapes */}
+                        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white opacity-10 blur-3xl"></div>
+                        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-[#E3007E] opacity-20 blur-3xl"></div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <div className="inline-block px-4 py-1 rounded-full bg-white/20 backdrop-blur-sm text-sm font-semibold mb-6 border border-white/30">
+                                        🚀 Objetivo: 14 de Diciembre
+                                    </div>
+                                    <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
+                                        De la Planilla Manual a la <span className="text-pink-300">Data Inteligente</span>.
+                                    </h1>
+                                    <p className="text-xl text-gray-100 mb-8 font-light">
+                                        Transformamos el ingreso a la Fiesta de la Familia en Rionegro. Captura de datos en tiempo real, OCR para cédulas y analítica predictiva.
+                                    </p>
+                                    <div className="flex space-x-4">
+                                        <a href="#ai-engine" className="bg-white text-[#781E67] px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition">
+                                            Ver Motor IA
+                                        </a>
+                                        <a href="#demo" className="border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white/10 transition flex items-center gap-2">
+                                            <Icon name="play-circle" size={20} /> Ver Demo
+                                        </a>
+                                    </div>
+                                </div>
+                                <div className="hidden md:block">
+                                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500">
+                                        <div className="flex justify-between items-center mb-4 border-b border-white/20 pb-4">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-3 w-3 rounded-full bg-red-400"></div>
+                                                <div className="h-3 w-3 rounded-full bg-yellow-400"></div>
+                                                <div className="h-3 w-3 rounded-full bg-green-400"></div>
+                                            </div>
+                                            <span className="text-xs font-mono text-pink-200">dashboard_comfama.exe</span>
+                                        </div>
+                                        <div className="space-y-4">
+                                            <div className="flex items-center justify-between text-sm">
+                                                <span>👥 Asistentes Hoy:</span>
+                                                <span className="font-bold text-2xl">1,245</span>
+                                            </div>
+                                            <div className="w-full bg-black/20 rounded-full h-2">
+                                                <div className="bg-pink-400 h-2 rounded-full" style={{width: '75%'}}></div>
+                                            </div>
+                                            <div className="p-3 bg-white/10 rounded-lg border-l-4 border-pink-400">
+                                                <p className="text-xs text-pink-200 mb-1 flex items-center gap-2"><Icon name="cpu" size={14}/> INSIGHT IA:</p>
+                                                <p className="text-sm font-medium">"Patrón detectado: Familias con bebés llegando +20% vs año anterior. Habilitar zona de lactancia extra."</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* El Problema (The Pain) */}
+                    <section id="reto" className="py-20 bg-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <h2 className="text-3xl font-bold text-gray-900 mb-4">El Reto Actual</h2>
+                                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                                    Actualmente, la captura de información valiosa se pierde en procesos manuales.
+                                </p>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {/* Card 1 */}
+                                <div className="p-8 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                                    <div className="h-12 w-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-6">
+                                        <Icon name="file-spreadsheet" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">Data Dispersa</h3>
+                                    <p className="text-gray-600">
+                                        La información queda en planillas de papel o Excels locales que no se cruzan con el CRM central.
+                                    </p>
+                                </div>
+                                {/* Card 2 */}
+                                <div className="p-8 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                                    <div className="h-12 w-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-6">
+                                        <Icon name="clock" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">Fricción en Ingreso</h3>
+                                    <p className="text-gray-600">
+                                        El registro manual genera filas largas, afectando la experiencia de la familia desde el primer minuto.
+                                    </p>
+                                </div>
+                                {/* Card 3 */}
+                                <div className="p-8 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                                    <div className="h-12 w-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-6">
+                                        <Icon name="brain-circuit" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">Cero Personalización</h3>
+                                    <p className="text-gray-600">
+                                        Al no saber quién entra en tiempo real, perdemos la oportunidad de recomendar actividades según sus gustos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* NEW SECTION: AI ENGINE EXPLAINED */}
+                    <section id="ai-engine" className="py-20 bg-gray-900 text-white relative overflow-hidden">
+                        <div className="absolute inset-0 tech-grid"></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div className="text-center mb-16">
+                                <span className="text-[#E3007E] font-bold tracking-wider uppercase text-sm bg-white/10 px-3 py-1 rounded-full">Tecnología Aplicada</span>
+                                <h2 className="text-3xl md:text-5xl font-bold mt-4">¿Cómo funciona nuestra IA?</h2>
+                                <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
+                                    No es magia, es una arquitectura de datos diseñada para la velocidad.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                                {/* Left: The Workflow Visual */}
+                                <div className="space-y-8">
+                                    {/* Feature 1: Vision */}
+                                    <div className="flex group">
+                                        <div className="mr-6 flex flex-col items-center">
+                                            <div className="h-14 w-14 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/50 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                                                <Icon name="scan-face" size={28} />
+                                            </div>
+                                            <div className="h-full w-0.5 bg-blue-900/50 my-2"></div>
+                                        </div>
+                                        <div className="pb-8">
+                                            <h3 className="text-xl font-bold text-blue-100">1. Visión Artificial (OCR)</h3>
+                                            <p className="text-gray-400 mt-2 text-sm leading-relaxed">
+                                                Usamos <span className="text-white font-semibold">Google Vision API</span> para escanear cédulas. El modelo identifica:
+                                                <br/>• Nombre completo
+                                                <br/>• Fecha de nacimiento (para calcular edad exacta)
+                                                <br/>• Número de identificación
+                                                <br/><span className="italic text-blue-400 text-xs">Tiempo de proceso: 0.8 segundos.</span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Feature 2: Recommendation Engine */}
+                                    <div className="flex group">
+                                        <div className="mr-6 flex flex-col items-center">
+                                            <div className="h-14 w-14 rounded-xl bg-[#E3007E]/20 text-[#E3007E] border border-[#E3007E]/50 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(227,0,126,0.5)]">
+                                                <Icon name="sparkles" size={28} />
+                                            </div>
+                                            <div className="h-full w-0.5 bg-pink-900/50 my-2"></div>
+                                        </div>
+                                        <div className="pb-8">
+                                            <h3 className="text-xl font-bold text-pink-100">2. Motor de Recomendación</h3>
+                                            <p className="text-gray-400 mt-2 text-sm leading-relaxed">
+                                                Un algoritmo ligero procesa la composición del grupo familiar en tiempo real.
+                                                <br/>• <span className="text-white">Input:</span> "2 Adultos (30s) + 1 Niño (5)"
+                                                <br/>• <span className="text-white">Regla IA:</span> "Prioridad > Zona Infantil"
+                                                <br/>• <span className="text-white">Acción:</span> Envía SMS/WhatsApp con mapa sugerido.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                     {/* Feature 3: Data Clustering */}
+                                     <div className="flex group">
+                                        <div className="mr-6 flex flex-col items-center">
+                                            <div className="h-14 w-14 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/50 flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(147,51,234,0.5)]">
+                                                <Icon name="network" size={28} />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-purple-100">3. Clustering de Datos (Post-Evento)</h3>
+                                            <p className="text-gray-400 mt-2 text-sm leading-relaxed">
+                                                No solo guardamos datos. Agrupamos familias por comportamiento similar para futuros eventos.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Right: The Visual Representation */}
+                                <div className="bg-gray-800 rounded-2xl border border-gray-700 p-6 shadow-2xl relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 p-2 opacity-30">
+                                        <Icon name="cpu" size={100} />
+                                    </div>
+                                    <h3 className="text-sm font-mono text-gray-400 mb-4 border-b border-gray-700 pb-2">AI_PROCESS_LOG.txt</h3>
+                                    
+                                    <div className="font-mono text-xs space-y-3">
+                                        <div className="flex gap-2">
+                                            <span className="text-green-500">[10:02:15]</span>
+                                            <span className="text-blue-300">INPUT:</span>
+                                            <span className="text-gray-300">Image_Capture_ID_8842.jpg</span>
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <span className="text-green-500">[10:02:16]</span>
+                                            <span className="text-yellow-300">OCR_ENGINE:</span>
+                                            <span className="text-gray-300">Processing... Text extracted.</span>
+                                        </div>
+                                        <div className="pl-4 border-l-2 border-gray-700 text-gray-400">
+                                            > Name: "Juan Perez"<br/>
+                                            > DOB: "1985-05-12" (Age: 39)<br/>
+                                            > Group_Size: 4
+                                        </div>
+                                        <div className="flex gap-2 mt-4">
+                                            <span className="text-green-500">[10:02:17]</span>
+                                            <span className="text-[#E3007E]">AI_MODEL:</span>
+                                            <span className="text-gray-300">Analyzing profile...</span>
+                                        </div>
+                                        <div className="pl-4 border-l-2 border-[#E3007E] text-white bg-[#E3007E]/10 p-2 rounded">
+                                            MATCH FOUND: "Young Family Profile"<br/>
+                                            CONFIDENCE: 98%<br/>
+                                            ACTION: Trigger_Welcome_Kit_Kids()
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Interactive Demo */}
+                    <section id="demo" className="py-20 bg-gray-50">
+                         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-10">
+                                <h2 className="text-3xl font-bold text-gray-900">Pruébalo Tú Mismo</h2>
+                                <p className="text-gray-600">Simulación del ingreso con IA para el 14 de Diciembre</p>
+                            </div>
+
+                            <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+                                <div className="grid grid-cols-1 md:grid-cols-2">
+                                    {/* Phone Screen Simulation */}
+                                    <div className="bg-gray-100 p-8 flex justify-center items-center border-b md:border-b-0 md:border-r border-gray-200">
+                                        <div className="w-64 h-[500px] bg-black rounded-[3rem] border-8 border-gray-800 relative overflow-hidden shadow-2xl">
+                                            <div className="absolute top-0 w-full h-8 bg-black z-20 flex justify-center">
+                                                <div className="w-24 h-4 bg-gray-800 rounded-b-xl"></div>
+                                            </div>
+                                            
+                                            {/* Screen Content */}
+                                            <div className="w-full h-full bg-white pt-10 px-4 flex flex-col items-center relative">
+                                                <div className="mb-4">
+                                                    <img src="https://images.ctfassets.net/203frbsx1z3n/2QY4vQqWGmpccWpnlVDJs2/dbe3b38c77e260e67577ea644ef19086/logo_comfama.png" className="h-6 opacity-80" alt="logo"/>
+                                                </div>
+
+                                                {demoStep === 0 && (
+                                                    <div className="text-center w-full animate-fade-in mt-10">
+                                                        <div className="w-48 h-32 bg-gray-200 rounded-xl mx-auto mb-6 flex flex-col items-center justify-center relative border-2 border-dashed border-gray-400">
+                                                            <Icon name="id-card" size={48} className="text-gray-400 mb-2" />
+                                                            <span className="text-xs text-gray-500">Apuntar a Cédula</span>
+                                                        </div>
+                                                        <p className="font-bold text-gray-800">Modo Escaneo IA</p>
+                                                        <p className="text-xs text-gray-500 mt-2">Cámara Activa</p>
+                                                    </div>
+                                                )}
+
+                                                {demoStep === 1 && (
+                                                    <div className="w-full h-full absolute inset-0 bg-black/90 z-30 flex flex-col items-center justify-center">
+                                                        {/* Scanning Effect */}
+                                                        <div className="relative w-56 h-36 bg-gray-700 rounded-lg overflow-hidden border-2 border-green-500">
+                                                            <div className="scanner-line"></div>
+                                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                                <span className="text-white font-mono text-xs opacity-50">ID CARD DETECTED</span>
+                                                            </div>
+                                                        </div>
+                                                        <p className="text-green-400 font-mono text-xs mt-4 animate-pulse">EXTRAYENDO DATOS...</p>
+                                                    </div>
+                                                )}
+
+                                                {demoStep === 2 && (
+                                                    <div className="w-full h-full absolute inset-0 bg-gray-900 z-30 flex flex-col items-center justify-center p-6">
+                                                        <Icon name="brain-circuit" size={48} className="text-[#E3007E] animate-bounce mb-4" />
+                                                        <p className="text-white font-bold mb-2">Procesando Perfil...</p>
+                                                        <div className="w-full bg-gray-700 rounded-full h-2 mb-2">
+                                                            <div className="bg-[#E3007E] h-2 rounded-full w-2/3"></div>
+                                                        </div>
+                                                        <p className="text-xs text-gray-400 font-mono">Calculando ruta óptima...</p>
+                                                    </div>
+                                                )}
+
+                                                {demoStep === 3 && (
+                                                    <div className="text-center w-full animate-fade-in-up mt-4">
+                                                        <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                            <Icon name="check" size={24} className="text-green-600" />
+                                                        </div>
+                                                        <h3 className="font-bold text-md text-gray-900">Registro Exitoso</h3>
+                                                        
+                                                        {/* Data Extracted Card */}
+                                                        <div className="bg-blue-50 p-3 rounded-lg mt-2 text-left border border-blue-100 relative overflow-hidden">
+                                                            <div className="absolute top-0 right-0 bg-blue-200 text-blue-800 text-[8px] px-2 py-0.5 rounded-bl">OCR DATA</div>
+                                                            <p className="text-[10px] text-gray-500 uppercase font-bold">Nombre</p>
+                                                            <p className="font-medium text-sm text-gray-800">Juan Pérez</p>
+                                                            <div className="flex justify-between mt-1">
+                                                                <div>
+                                                                    <p className="text-[10px] text-gray-500 uppercase font-bold">Edad</p>
+                                                                    <p className="font-medium text-sm text-gray-800">39</p>
+                                                                </div>
+                                                                <div>
+                                                                    <p className="text-[10px] text-gray-500 uppercase font-bold">Grupo</p>
+                                                                    <p className="font-medium text-sm text-gray-800">4 Pax</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* AI Recommendation Card */}
+                                                        <div className="bg-[#E3007E]/5 p-3 rounded-lg mt-2 text-left border border-[#E3007E]/20">
+                                                            <p className="text-[10px] text-[#E3007E] font-bold flex items-center gap-1">
+                                                                <Icon name="sparkles" size={10} /> IA RECOMIENDA:
+                                                            </p>
+                                                            <p className="text-xs text-gray-700 mt-1 leading-tight font-medium">
+                                                                "Hola Juan, por la edad de tus niños, te sugerimos ir directo a <b>Aventura Kids</b> (Zona Norte) antes de que se llene."
+                                                            </p>
+                                                            <button className="mt-2 text-[10px] bg-[#E3007E] text-white px-2 py-1 rounded w-full">Ver Mapa Sugerido</button>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Controls */}
+                                    <div className="p-8 flex flex-col justify-center">
+                                        <h3 className="text-xl font-bold mb-4">Control de Operario</h3>
+                                        <p className="text-gray-600 mb-8 text-sm">
+                                            El operario simplemente apunta la cámara. La IA hace todo el trabajo sucio (leer, validar y escribir).
+                                        </p>
+
+                                        {demoStep === 0 ? (
+                                            <button 
+                                                onClick={runDemo}
+                                                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-3 transition-all transform hover:scale-[1.02]"
+                                            >
+                                                <Icon name="camera" /> Escanear Cédula (OCR)
+                                            </button>
+                                        ) : demoStep === 3 ? (
+                                            <div className="space-y-4">
+                                                <div className="bg-green-50 text-green-800 p-4 rounded-lg border border-green-200 flex items-start gap-3">
+                                                    <Icon name="database" className="mt-1" size={18} />
+                                                    <div>
+                                                        <p className="font-bold text-sm">Perfil Guardado</p>
+                                                        <p className="text-xs">Datos sincronizados + SMS enviado.</p>
+                                                    </div>
+                                                </div>
+                                                <button 
+                                                    onClick={resetDemo}
+                                                    className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 rounded-xl shadow transition"
+                                                >
+                                                    Siguiente Ingreso
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="w-full bg-gray-100 text-gray-400 font-bold py-4 rounded-xl flex items-center justify-center gap-3 cursor-wait border border-gray-200">
+                                                <Icon name="loader-2" className="animate-spin" /> Procesando IA...
+                                            </div>
+                                        )}
+                                        
+                                        <div className="mt-8 pt-6 border-t border-gray-100">
+                                            <p className="text-xs text-gray-400 text-center">
+                                                Tiempo estimado por persona: 3 segundos.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+                    </section>
+
+                    {/* CTA Footer */}
+                    <footer className="bg-comfama-dark text-white py-12">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                            <h2 className="text-2xl md:text-3xl font-bold mb-6">¿Listo para el piloto del 14 de Diciembre?</h2>
+                            <p className="mb-8 text-pink-200 max-w-2xl mx-auto">
+                                Tenemos el tiempo justo para montar la infraestructura, configurar los formularios y entrenar al modelo de lectura.
+                            </p>
+                            <button className="bg-[#E3007E] hover:bg-white hover:text-[#E3007E] text-white font-bold py-3 px-10 rounded-full text-lg transition duration-300 shadow-xl border-2 border-transparent hover:border-[#E3007E]">
+                                Iniciar Implementación
+                            </button>
+                            <div className="mt-12 flex justify-center items-center gap-2 opacity-50 text-sm">
+                                <span>Propuesta desarrollada para</span>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Logo_Comfama.svg/2560px-Logo_Comfama.svg.png" className="h-4 grayscale invert" alt="comfama small" />
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
